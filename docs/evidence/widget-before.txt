@@ -1,0 +1,11 @@
+setState() callback argument returned a Future.
+#2      _ClinicDirectoryState.search (package:aafiatak/src/features/discovery/screens/clinic_directory.dart:26:7)
+#29     main.<anonymous closure> (test/clinic_flow_test.dart:122:5)
+#4      main.<anonymous closure> (test/clinic_flow_test.dart:125:5)
+00:00 +0 -1: W01 a search with no results can be cleared [E]
+setState() callback argument returned a Future.
+#2      _ClinicAppointmentsState.refresh (package:aafiatak/src/features/appointments/screens/clinic_appointments.dart:18:21)
+#3      _ClinicAppointmentsState.cancel (package:aafiatak/src/features/appointments/screens/clinic_appointments.dart:50:9)
+00:01 +3 -2: W05 cancellation requires confirmation and refreshes the list [E]
+00:01 +3 -2: Some tests failed.
+

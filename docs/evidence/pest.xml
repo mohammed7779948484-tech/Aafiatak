@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="phpunit.xml" tests="28" assertions="99" errors="0" failures="0" skipped="0" time="1.296161">
+    <testsuite name="Unit" tests="8" assertions="9" errors="0" failures="0" skipped="0" time="0.012301">
+      <testsuite name="Tests\Unit\BookingRulesTest" file="tests\Unit\BookingRulesTest.php" tests="8" assertions="9" errors="0" failures="0" skipped="0" time="0.012301">
+        <testcase name="it U01 subtracts confirmed bookings" file="tests\Unit\BookingRulesTest.php::it U01 subtracts confirmed bookings" class="Tests\Unit\BookingRulesTest" classname="Tests.Unit.BookingRulesTest" assertions="1" time="0.007647"/>
+        <testcase name="it U02 reports zero for a full window" file="tests\Unit\BookingRulesTest.php::it U02 reports zero for a full window" class="Tests\Unit\BookingRulesTest" classname="Tests.Unit.BookingRulesTest" assertions="1" time="0.000747"/>
+        <testcase name="it U03 never displays negative seats" file="tests\Unit\BookingRulesTest.php::it U03 never displays negative seats" class="Tests\Unit\BookingRulesTest" classname="Tests.Unit.BookingRulesTest" assertions="1" time="0.000637"/>
+        <testcase name="it U04 allows booking before arrival" file="tests\Unit\BookingRulesTest.php::it U04 allows booking before arrival" class="Tests\Unit\BookingRulesTest" classname="Tests.Unit.BookingRulesTest" assertions="1" time="0.000717"/>
+        <testcase name="it U05 refuses an unpublished window" file="tests\Unit\BookingRulesTest.php::it U05 refuses an unpublished window" class="Tests\Unit\BookingRulesTest" classname="Tests.Unit.BookingRulesTest" assertions="1" time="0.000717"/>
+        <testcase name="it U06 closes at the start time" file="tests\Unit\BookingRulesTest.php::it U06 closes at the start time" class="Tests\Unit\BookingRulesTest" classname="Tests.Unit.BookingRulesTest" assertions="1" time="0.000617"/>
+        <testcase name="it U07 only allows early cancellation" file="tests\Unit\BookingRulesTest.php::it U07 only allows early cancellation" class="Tests\Unit\BookingRulesTest" classname="Tests.Unit.BookingRulesTest" assertions="2" time="0.000631"/>
+        <testcase name="it U08 rejects repeat cancellation" file="tests\Unit\BookingRulesTest.php::it U08 rejects repeat cancellation" class="Tests\Unit\BookingRulesTest" classname="Tests.Unit.BookingRulesTest" assertions="1" time="0.000589"/>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Feature" tests="20" assertions="90" errors="0" failures="0" skipped="0" time="1.283860">
+      <testsuite name="Tests\Feature\AuthTest" file="tests\Feature\AuthTest.php" tests="6" assertions="34" errors="0" failures="0" skipped="0" time="0.809406">
+        <testcase name="it F15 issues a real token once, updates the patient, then revokes it" file="tests\Feature\AuthTest.php::it F15 issues a real token once, updates the patient, then revokes it" class="Tests\Feature\AuthTest" classname="Tests.Feature.AuthTest" assertions="11" time="0.383226"/>
+        <testcase name="it F16 handles invalid input, wrong OTP, resend and expiration" file="tests\Feature\AuthTest.php::it F16 handles invalid input, wrong OTP, resend and expiration" class="Tests\Feature\AuthTest" classname="Tests.Feature.AuthTest" assertions="6" time="0.052002"/>
+        <testcase name="it F17 requires an administrator for Filament" file="tests\Feature\AuthTest.php::it F17 requires an administrator for Filament" class="Tests\Feature\AuthTest" classname="Tests.Feature.AuthTest" assertions="3" time="0.039160"/>
+        <testcase name="it F18 renders both management pages for the administrator" file="tests\Feature\AuthTest.php::it F18 renders both management pages for the administrator" class="Tests\Feature\AuthTest" classname="Tests.Feature.AuthTest" assertions="5" time="0.174310"/>
+        <testcase name="it F19 blocks the development channel when disabled" file="tests\Feature\AuthTest.php::it F19 blocks the development channel when disabled" class="Tests\Feature\AuthTest" classname="Tests.Feature.AuthTest" assertions="1" time="0.029744"/>
+        <testcase name="it F20 logs the admin into Filament and changes the capacity visible to patients" file="tests\Feature\AuthTest.php::it F20 logs the admin into Filament and changes the capacity visible to patients" class="Tests\Feature\AuthTest" classname="Tests.Feature.AuthTest" assertions="8" time="0.130964"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\BookingTest" file="tests\Feature\BookingTest.php" tests="14" assertions="56" errors="0" failures="0" skipped="0" time="0.474454">
+        <testcase name="it F01 searches by doctor and excludes unpublished days" file="tests\Feature\BookingTest.php::it F01 searches by doctor and excludes unpublished days" class="Tests\Feature\BookingTest" classname="Tests.Feature.BookingTest" assertions="6" time="0.033465"/>
+        <testcase name="it F02 requires login" file="tests\Feature\BookingTest.php::it F02 requires login" class="Tests\Feature\BookingTest" classname="Tests.Feature.BookingTest" assertions="2" time="0.028927"/>
+        <testcase name="it F03 validates the window and request key" file="tests\Feature\BookingTest.php::it F03 validates the window and request key" class="Tests\Feature\BookingTest" classname="Tests.Feature.BookingTest" assertions="4" time="0.045192"/>
+        <testcase name="it F04 books the selected date and snapshots the facility price" file="tests\Feature\BookingTest.php::it F04 books the selected date and snapshots the facility price" class="Tests\Feature\BookingTest" classname="Tests.Feature.BookingTest" assertions="7" time="0.033092"/>
+        <testcase name="it F05 protects the last seat" file="tests\Feature\BookingTest.php::it F05 protects the last seat" class="Tests\Feature\BookingTest" classname="Tests.Feature.BookingTest" assertions="3" time="0.032069"/>
+        <testcase name="it F06 safely retries a request and rejects a changed payload" file="tests\Feature\BookingTest.php::it F06 safely retries a request and rejects a changed payload" class="Tests\Feature\BookingTest" classname="Tests.Feature.BookingTest" assertions="5" time="0.033940"/>
+        <testcase name="it F07 hides other patients appointments" file="tests\Feature\BookingTest.php::it F07 hides other patients appointments" class="Tests\Feature\BookingTest" classname="Tests.Feature.BookingTest" assertions="2" time="0.033422"/>
+        <testcase name="it F08 scopes the list to the current account" file="tests\Feature\BookingTest.php::it F08 scopes the list to the current account" class="Tests\Feature\BookingTest" classname="Tests.Feature.BookingTest" assertions="4" time="0.033835"/>
+        <testcase name="it F09 prevents cancellation by another patient" file="tests\Feature\BookingTest.php::it F09 prevents cancellation by another patient" class="Tests\Feature\BookingTest" classname="Tests.Feature.BookingTest" assertions="3" time="0.031503"/>
+        <testcase name="it F10 cancels and makes the seat available again" file="tests\Feature\BookingTest.php::it F10 cancels and makes the seat available again" class="Tests\Feature\BookingTest" classname="Tests.Feature.BookingTest" assertions="6" time="0.037145"/>
+        <testcase name="it F11 rejects a second cancellation" file="tests\Feature\BookingTest.php::it F11 rejects a second cancellation" class="Tests\Feature\BookingTest" classname="Tests.Feature.BookingTest" assertions="3" time="0.032380"/>
+        <testcase name="it F12 rejects forged patient and price" file="tests\Feature\BookingTest.php::it F12 rejects forged patient and price" class="Tests\Feature\BookingTest" classname="Tests.Feature.BookingTest" assertions="5" time="0.031562"/>
+        <testcase name="it F13 refuses late cancellation" file="tests\Feature\BookingTest.php::it F13 refuses late cancellation" class="Tests\Feature\BookingTest" classname="Tests.Feature.BookingTest" assertions="2" time="0.030634"/>
+        <testcase name="it F14 prevents duplicate bookings and unsafe capacity changes" file="tests\Feature\BookingTest.php::it F14 prevents duplicate bookings and unsafe capacity changes" class="Tests\Feature\BookingTest" classname="Tests.Feature.BookingTest" assertions="4" time="0.037289"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

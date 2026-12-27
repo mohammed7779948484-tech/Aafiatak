@@ -41,7 +41,7 @@ class AafiatakButton extends StatelessWidget {
   }) : _type = _ButtonType.text;
 
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final IconData? icon;
   final bool fullWidth;
   final _ButtonType _type;

@@ -1,0 +1,8 @@
+00:00 +0: loading test/clinic_flow_test.dart
+00:00 +0: W01 a search with no results can be cleared
+00:00 +1: W02 guests must log in and a bad phone is rejected
+00:00 +2: W03 login returns to the intended booking and preserves the date
+00:01 +3: W04 full day cannot be selected
+00:01 +4: W05 cancellation requires confirmation and refreshes the list
+00:01 +5: All tests passed!
+

@@ -67,11 +67,12 @@ class _AafiatakRootAppBar extends StatelessWidget
             )
           : Text(visibleTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
       actions: <Widget>[
-        IconButton(
-          onPressed: onNotificationPressed,
-          tooltip: 'الإشعارات',
-          icon: const Icon(Icons.notifications_none_rounded),
-        ),
+        if (onNotificationPressed != null)
+          IconButton(
+            onPressed: onNotificationPressed,
+            tooltip: 'الإشعارات',
+            icon: const Icon(Icons.notifications_none_rounded),
+          ),
         const SizedBox(width: AafiatakSpacing.space8),
       ],
       bottom: const PreferredSize(
@@ -174,6 +175,8 @@ class _AafiatakBottomAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BottomAppBar(
+      height: 84,
+      padding: EdgeInsets.zero,
       child: DecoratedBox(
         decoration: const BoxDecoration(
           border: Border(top: BorderSide(color: AafiatakColors.borderSubtle)),

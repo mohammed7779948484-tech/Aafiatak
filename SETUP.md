@@ -1,5 +1,7 @@
 # Setup
 
+For the connected Flutter, Laravel and MariaDB demo, follow [the local setup guide](docs/DEMO_AR.md). The remaining notes describe the original interface prototype.
+
 ## Requirements
 
 - Flutter `>=3.47.0`

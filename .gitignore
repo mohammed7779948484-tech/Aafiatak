@@ -11,3 +11,4 @@ lib/l10n/generated/
 .packages
 .pub-cache/
 .pub/
+/.local/

@@ -1,19 +1,23 @@
 # Aafiatak
 
-Aafiatak is a university Flutter UI project for an Arabic patient application.
-It uses local mock data and is intended for three students to build and explain
-phone interfaces. It has no backend or production infrastructure.
+عافيتك مشروع جامعي لحجز مواعيد المرضى. النسخة الافتراضية تربط Flutter بخادم Laravel ولوحة Filament وقاعدة MariaDB محلية.
+تعمل نسخة العرض ببيانات اصطناعية، مع رمز محلي للمصادقة والدفع عند الوصول إلى المنشأة.
 
-## UI Baseline
+ابدأ من [دليل التشغيل والمناقشة](docs/DEMO_AR.md) و[تقرير الاختبارات](docs/TEST_RESULTS_AR.md) و[مرجع واجهة الخادم](backend/README.md).
+
+على جهاز المشروع الحالي شغّل `pwsh -File .\tools\aafiatak.ps1` ثم افتح [تطبيق المريض](http://127.0.0.1:8000/patient/) أو [الإدارة](http://127.0.0.1:8000/admin).
+على جهاز جديد راجع شروط الإعداد في الدليل أولًا. تعيد الراية `--dart-define=LEGACY_UI=true` عرض نموذج العام السابق.
+
+## Legacy UI baseline
 
 - Flutter Material 3, light mode only
 - Arabic locale and RTL-first layouts
 - Burgundy Monochrome palette
 - Bundled IBM Plex Sans Arabic typography at weights 400, 500, 600, and 700
 - Native Material controls styled through `ThemeData`
-- Ten shared UI components and seven patient-domain patterns
+- Shared UI components and seven patient-domain patterns
 - Arabic strings written directly in Dart; no app gen-l10n or ARB layer
-- `go_router` for navigation
+- Flutter Navigator for navigation
 - `StatefulWidget`, `setState`, or `ValueNotifier` for local demo state
 
 The visual source of truth is
@@ -29,13 +33,13 @@ prototype preview technique; the Flutter app uses the available phone width.
 
 ```bash
 flutter pub get
-flutter run
+flutter run --dart-define=LEGACY_UI=true
 ```
 
 ## Verify
 
 ```bash
-dart format lib
+flutter test
 flutter analyze
 flutter build apk --debug
 ```

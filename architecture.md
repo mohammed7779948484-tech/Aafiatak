@@ -1,7 +1,10 @@
 # Architecture
 
-Aafiatak is a Flutter UI project with mock data. Its structure is deliberately
-small so three students can work on separate screen groups.
+The default app now starts in `lib/src/app/connected_patient_flow.dart`. Each connected screen is named `clinic_*.dart` within its feature.
+`ClinicApi` uses Dio to call Laravel. The backend directory contains Sanctum, Eloquent, Filament, and the Pest tests.
+See [the backend](backend/README.md) and [test results](docs/TEST_RESULTS_AR.md).
+
+## Original Flutter UI prototype
 
 ```text
 lib/

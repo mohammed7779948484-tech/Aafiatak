@@ -1,0 +1,465 @@
+{
+  "info": {
+    "name": "عافيتك | نسخة الحجز المحلية",
+    "description": "استعمل بيانات العرض فقط. شغّل طلب الرمز ثم اقرأه بأمر -Codes وضعه في otp محليًا. لا تصدر المجموعة وفيها قيم وصول. عند بدء محاولة حجز جديدة غيّر قيمة requestKey.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8000/api/v1"
+    },
+    {
+      "key": "phone",
+      "value": "770000001"
+    },
+    {
+      "key": "otp",
+      "value": ""
+    },
+    {
+      "key": "offeringId",
+      "value": "1"
+    },
+    {
+      "key": "windowId",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "appointmentId",
+      "value": ""
+    },
+    {
+      "key": "requestKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "دليل الأطباء والخدمات",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/offerings",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "offerings"
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "التوفر وتحديد أول يوم متاح",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/offerings/{{offeringId}}/availability",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "offerings",
+            "{{offeringId}}",
+            "availability"
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "const day = pm.response.json().data.find(d => d.remaining > 0);",
+              "pm.collectionVariables.set(\"windowId\", day ? day.id : \"\");",
+              "pm.collectionVariables.set(\"requestKey\", pm.variables.replaceIn(\"{{$guid}}\"));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "طلب الرمز المحلي",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/auth/otp/request",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "auth",
+            "otp",
+            "request"
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phone\": \"{{phone}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "التحقق وحفظ رمز الجلسة",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/auth/otp/verify",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "auth",
+            "otp",
+            "verify"
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phone\": \"{{phone}}\",\n  \"code\": \"{{otp}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "pm.collectionVariables.set(\"token\", pm.response.json().token);",
+              "pm.collectionVariables.unset(\"otp\");",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "حساب المريض",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/me",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "me"
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "تعديل الاسم",
+      "request": {
+        "method": "PATCH",
+        "url": {
+          "raw": "{{base}}/me",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "me"
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"أحمد سالم\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "تأكيد الحجز",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/appointments",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "appointments"
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{requestKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"window_id\": \"{{windowId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "pm.collectionVariables.set(\"appointmentId\", pm.response.json().data.id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "مواعيدي",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/appointments",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "appointments"
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "تفاصيل الموعد",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/appointments/{{appointmentId}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "appointments",
+            "{{appointmentId}}"
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "إلغاء الموعد",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/appointments/{{appointmentId}}/cancel",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "appointments",
+            "{{appointmentId}}",
+            "cancel"
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "تسجيل الخروج",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/auth/logout",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "auth",
+            "logout"
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "pm.collectionVariables.unset(\"token\");",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
